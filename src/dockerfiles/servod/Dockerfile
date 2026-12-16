@@ -75,7 +75,7 @@ COPY --from=labstationtools /labstation/image_downloader/dist .
 # Dolos command tools necessary to update, reset, and audit Dolos.
 COPY --from=dolostools /dolos/tools/doloscmd/dist .
 
-RUN pip3 install *.whl --break-system-packages
+RUN pip3 install --no-deps --no-index *.whl --break-system-packages
 RUN rm *.whl
 
 # Try to remove as much as possible to make the container smaller
